@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015207-9A8F-CrownOrderPolytopeLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, the full $f$-vector $(f_{-1},f_0,\\ldots,f_{2n})$ of $\\mathcal{O}(C_{2n})$ is log-concave. That is, for every integer $k$ with $1\\le k\\le 2n$,\n$$\nF_{n,k-1}F_{n,k+1}\\le F_{n,k}^2.\n$$",
+          "title": "Log-Concavity of Crown Order Polytope f-Vectors (Lundström–Leite Conjecture 3.7)",
+          "value": "Log-concavity bounds each interior face count from below by the geometric mean of its neighbors. Via equation (6.2) in the source, it also yields log-concavity for order polytopes of polygon face lattices."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，$\\mathcal{O}(C_{2n})$ 的完整 $f$-向量 $(f_{-1},f_0,\\ldots,f_{2n})$ 是对数凹的。也就是说，对每个满足 $1\\le k\\le 2n$ 的整数 $k$，都有\n$$\nF_{n,k-1}F_{n,k+1}\\le F_{n,k}^2.\n$$",
+          "title": "Lundström–Leite 猜想 3.7 关于冠形偏序集序多胞体的 f-向量对数凹性",
+          "value": "对数凹性给出每个内部面数的下界，即相邻两个面数的几何平均值。借助原文等式 (6.2)，它还推出多边形面格的序多胞体具有对数凹的面向量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teemu Lundström",
+          "Leonardo Saud Maia Leite"
+        ],
+        "locator": "Conjecture 3.7 on printed and PDF p. 12. The crown is defined in §1 on p. 2 and the full face-vector and order-polytope conventions are in §2 on pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Teemu Lundström and Leonardo Saud Maia Leite posed Conjecture 3.7 in v3 after computational checks through n = 200. TrureTuring PR #8714, merged on 20 September 2026, records a complete Lean proof for all positive n. The authors subsequently gave a written proof for n ≥ 2 in v4, Theorem 3.12.",
+        "revision": "417cc38f3256096c9c0289323e89fc67a0ca70df",
+        "sha256": "b1484402912846c2e7ee18038230fe71bd1d0568c6c4331fc74bc2d0eba28ef2"
+      },
+      "state": "preparing",
+      "target_digest": "7be8fe0f38e7f71553ec6b176297204cefe4a152f002f7f4d098649f98a05e8a"
+    }
+  }
 }
