@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer. The crown poset $C_{2n}$ has labels $1,\\ldots,2n$. Each odd label lies below both of its cyclic neighbors, giving the cover relations $1\\prec 2\\succ 3\\prec\\cdots\\succ 2n-1\\prec 2n\\succ 1$.",
+      "id": "crown-cover-relations",
+      "lean_fragment": "def CrownOrderPolytopeTarget.crownRelation (n : ℕ) (i j : Fin (2 * n)) : Prop :=\n  i.val % 2 = 0 ∧\n    (j.val = (i.val + 1) % (2 * n) ∨ j.val = (i.val + (2 * n) - 1) % (2 * n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its order polytope is\n$$\n\\mathcal{O}(C_{2n})=\\{x\\in[0,1]^{2n}\\mid x_i\\le x_j\\text{ whenever }i\\preceq j\\text{ in }C_{2n}\\}.\n$$",
+      "id": "real-order-polytope",
+      "lean_fragment": "def CrownOrderPolytopeTarget.crownOrderPolytope (n : ℕ) : Set (Fin (2 * n) → ℝ) :=\n  {x | (∀ i, 0 ≤ x i ∧ x i ≤ 1) ∧\n    ∀ i j, CrownOrderPolytopeTarget.crownRelation n i j → x i ≤ x j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f_d$ for the number of $d$-dimensional faces of this polytope.",
+      "id": "geometric-face-count",
+      "lean_fragment": "abbrev CrownOrderPolytopeTarget.CrownExposedFace (n : ℕ) :=\n  {F : Set (Fin (2 * n) → ℝ) //\n    IsExposed ℝ (CrownOrderPolytopeTarget.crownOrderPolytope n) F}\n\n/-- Count nonempty geometric faces by affine dimension. -/\nnoncomputable def CrownOrderPolytopeTarget.crownGeometricFaceCount (n d : ℕ) : ℕ :=\n  Nat.card {F : CrownOrderPolytopeTarget.CrownExposedFace n // F.val.Nonempty ∧\n    Module.finrank ℝ (affineSpan ℝ F.val).direction = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty face gives $f_{-1}=1$ and the whole polytope gives $f_{2n}=1$. Set $F_{n,k}=f_{k-1}$ for $0\\le k\\le 2n+1$.",
+      "id": "full-vector-indexing",
+      "lean_fragment": "noncomputable def CrownOrderPolytopeTarget.crownGeometricFVector (n : ℕ) :\n    Fin (2 * n + 2) → ℕ := fun k =>\n  if k.val = 0 then 1 else CrownOrderPolytopeTarget.crownGeometricFaceCount n (k.val - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$, the full $f$-vector $(f_{-1},f_0,\\ldots,f_{2n})$ of $\\mathcal{O}(C_{2n})$ is log-concave. That is, for every integer $k$ with $1\\le k\\le 2n$,\n$$\nF_{n,k-1}F_{n,k+1}\\le F_{n,k}^2.\n$$",
+      "id": "universal-log-concavity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 0 < n) (k : ℕ) (hk : 0 < k) (hkn : k < 2 * n + 1),\n    CrownOrderPolytopeTarget.crownGeometricFVector n ⟨k - 1, by omega⟩ *\n      CrownOrderPolytopeTarget.crownGeometricFVector n ⟨k + 1, by omega⟩ ≤\n      CrownOrderPolytopeTarget.crownGeometricFVector n ⟨k, by omega⟩ ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-417cc38f3256096c9c0289323e89fc67a0ca70df",
+  "reading": {
+    "en": {
+      "contribution": "The target states the geometric inequality at every interior index of the complete face vector for every positive crown size. The shifted index makes the empty face and the whole polytope the two endpoint entries.",
+      "credit": "Teemu Lundström and Leonardo Saud Maia Leite posed Conjecture 3.7 in arXiv:2504.05123v3. TrureTuring recorded the all-positive-size formal proof in PR 8714. Section 3.1, Theorem 3.12 of the authors’ v4 gives the written result for n ≥ 2.",
+      "motivation": "The authors verified log-concavity of the crown order-polytope face vectors through n = 200 in v3. Log-concavity bounds each interior face count below by the geometric mean of its neighbors.",
+      "statement": "Prove that for every positive integer $n$, the full $f$-vector $(f_{-1},f_0,\\ldots,f_{2n})$ of $\\mathcal{O}(C_{2n})$ is log-concave. That is, for every integer $k$ with $1\\le k\\le 2n$,\n$$\nF_{n,k-1}F_{n,k+1}\\le F_{n,k}^2.\n$$",
+      "title": "Log-Concavity of Crown Order Polytope f-Vectors (Lundström–Leite Conjecture 3.7)"
+    },
+    "zh": {
+      "contribution": "目标量化所有正整数 n 及完整几何面向量的所有内部指标。指标平移后，空面和整个多胞体分别位于面向量的两端，并参与首末两项比较。",
+      "credit": "Teemu Lundström 与 Leonardo Saud Maia Leite 在 arXiv:2504.05123v3 提出猜想 3.7。TrureTuring PR 8714 登记了覆盖全部正整数 n 的形式化证明。作者在 v4 第 3.1 节定理 3.12 给出 n ≥ 2 时的书面证明。",
+      "motivation": "作者在 v3 中用计算机验算了 n 从 1 到 200 的冠形偏序集序多胞体面向量。对数凹性保证每个内部面数至少为相邻两个面数的几何平均值。",
+      "statement": "证明对每个正整数 $n$，$\\mathcal{O}(C_{2n})$ 的完整 $f$-向量 $(f_{-1},f_0,\\ldots,f_{2n})$ 是对数凹的。也就是说，对每个满足 $1\\le k\\le 2n$ 的整数 $k$，都有\n$$\nF_{n,k-1}F_{n,k+1}\\le F_{n,k}^2.\n$$",
+      "title": "Lundström–Leite 猜想 3.7 关于冠形偏序集序多胞体的 f-向量对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015207-9A8F-CrownOrderPolytopeLogConcavity",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the two cyclic neighbors of label 1 coincide and the order polytope is a triangle. The first internal comparison reads the empty-face entry and the last reads the unique full-dimensional face.",
+    "correspondence": {
+      "conclusion": "With the shift F(n,k) = f_(k−1), the adjacent counts at k−1 and k+1 multiply to at most the square of the count at k.",
+      "correspondence": "Subtracting one from each source label recovers the Lean coordinates. The exposed-face subtype and affine-span dimension recover the geometric face counts, and the zero index inserts the unique empty face.",
+      "definitions": "Section 1, p. 2 defines the odd-to-even cyclic covers. Section 2, pp. 3–4 defines the real order polytope, counts faces by dimension and includes the empty and whole faces.",
+      "hypotheses": "The target ranges over natural n with 0 < n and natural k with 0 < k < 2*n+1, which gives exactly the positive sizes and internal integer indices of a vector of length 2*n+2.",
+      "reviewer": "site-review-CWhkGWuRed4GLmqezn6zvY5rE4ezyCOxyQ0LchFJ52M",
+      "scope": "The statement registers the positive direction of Conjecture 3.7. It includes the chain at n = 1 and leaves the Ehrhart, real-rootedness and polygon-lattice questions to their own source coordinates.",
+      "source_statement": "Conjecture 3.7 in arXiv:2504.05123v3, p. 12, asks whether the full f-vector of O(C₂ₙ) is log-concave for every positive integer n."
+    },
+    "dependencies": "The frozen target imports Mathlib for real coordinate spaces, exposed faces, affine dimension and natural cardinality. The TrureTuring citation is used by the candidate solution.",
+    "domains": "The ambient space is the real coordinate space indexed by Fin (2*n). Face counts and vector entries are natural numbers, and every permitted integer k has a natural representative.",
+    "nonvacuity": "Every positive n admits k = 1 and k = 2*n. Coordinates 1/3 on odd labels and 2/3 on even labels strictly satisfy the bounding and covering inequalities, so the polytope has dimension 2*n.",
+    "preparer": "site-publication-417cc38f3256096c9c0289323e89fc67a0ca70df",
+    "reviewer": "site-review-CWhkGWuRed4GLmqezn6zvY5rE4ezyCOxyQ0LchFJ52M",
+    "source_sha256": "b1484402912846c2e7ee18038230fe71bd1d0568c6c4331fc74bc2d0eba28ef2",
+    "target_digest": "7be8fe0f38e7f71553ec6b176297204cefe4a152f002f7f4d098649f98a05e8a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teemu Lundström",
+      "Leonardo Saud Maia Leite"
+    ],
+    "locator": "Conjecture 3.7 on printed and PDF p. 12. The crown is defined in §1 on p. 2 and the full face-vector and order-polytope conventions are in §2 on pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Teemu Lundström and Leonardo Saud Maia Leite posed Conjecture 3.7 in v3 after computational checks through n = 200. TrureTuring PR #8714, merged on 20 September 2026, records a complete Lean proof for all positive n. The authors subsequently gave a written proof for n ≥ 2 in v4, Theorem 3.12.",
+    "revision": "417cc38f3256096c9c0289323e89fc67a0ca70df",
+    "sha256": "b1484402912846c2e7ee18038230fe71bd1d0568c6c4331fc74bc2d0eba28ef2"
+  },
+  "source_digest": "b1484402912846c2e7ee18038230fe71bd1d0568c6c4331fc74bc2d0eba28ef2",
+  "sources": {
+    "README.md": {
+      "sha256": "b1484402912846c2e7ee18038230fe71bd1d0568c6c4331fc74bc2d0eba28ef2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The odd labels of the paper are represented by even indices. -/\ndef CrownOrderPolytopeTarget.crownRelation (n : ℕ) (i j : Fin (2 * n)) : Prop :=\n  i.val % 2 = 0 ∧\n    (j.val = (i.val + 1) % (2 * n) ∨ j.val = (i.val + (2 * n) - 1) % (2 * n))\n\ndef CrownOrderPolytopeTarget.crownOrderPolytope (n : ℕ) : Set (Fin (2 * n) → ℝ) :=\n  {x | (∀ i, 0 ≤ x i ∧ x i ≤ 1) ∧\n    ∀ i j, CrownOrderPolytopeTarget.crownRelation n i j → x i ≤ x j}\n\nabbrev CrownOrderPolytopeTarget.CrownExposedFace (n : ℕ) :=\n  {F : Set (Fin (2 * n) → ℝ) //\n    IsExposed ℝ (CrownOrderPolytopeTarget.crownOrderPolytope n) F}\n\n/-- Count nonempty geometric faces by affine dimension. -/\nnoncomputable def CrownOrderPolytopeTarget.crownGeometricFaceCount (n d : ℕ) : ℕ :=\n  Nat.card {F : CrownOrderPolytopeTarget.CrownExposedFace n // F.val.Nonempty ∧\n    Module.finrank ℝ (affineSpan ℝ F.val).direction = d}\n\n/-- Index zero counts the empty face. The last index counts the whole polytope. -/\nnoncomputable def CrownOrderPolytopeTarget.crownGeometricFVector (n : ℕ) :\n    Fin (2 * n + 2) → ℕ := fun k =>\n  if k.val = 0 then 1 else CrownOrderPolytopeTarget.crownGeometricFaceCount n (k.val - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 0 < n) (k : ℕ) (hk : 0 < k) (hkn : k < 2 * n + 1),\n    CrownOrderPolytopeTarget.crownGeometricFVector n ⟨k - 1, by omega⟩ *\n      CrownOrderPolytopeTarget.crownGeometricFVector n ⟨k + 1, by omega⟩ ≤\n      CrownOrderPolytopeTarget.crownGeometricFVector n ⟨k, by omega⟩ ^ 2\n",
+    "state": "preparing",
+    "target_digest": "7be8fe0f38e7f71553ec6b176297204cefe4a152f002f7f4d098649f98a05e8a"
+  },
+  "target_id": "proposition"
+}
