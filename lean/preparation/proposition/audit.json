@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 both modular neighbors coincide at the second label. Their disjunction represents the single cover from label 1 to label 2.",
+      "clause": "crown-cover-relations",
+      "conclusion": "Each strict source cover points upward from an odd label to an even neighbor, precisely the direction returned by crownRelation.",
+      "definitions": "The source label j corresponds to j−1. Odd source labels become even residues, with the cyclic predecessor and successor taken modulo 2*n.",
+      "dependencies": "Fin, Nat parity and modular arithmetic represent the cover graph. The order-polytope definition uses these covers as inequalities on real coordinates.",
+      "hypotheses": "Positivity of n makes the cycle nonempty and of even length. The relation itself asks only for the parity of the lower coordinate and membership among its two neighbors.",
+      "nonvacuity": "At every n ≥ 1, the successor of the first label is the second label, so there is at least one cover in the relation.",
+      "quantifiers": "The conjecture ranges over every positive n, and each pair of labels is represented by two coordinates in Fin (2*n).",
+      "scope_and_credit": "The cyclic covers are the authors’ definition in v3 §1, p. 2. The frozen Lean definition reindexes those covers and carries their direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the inequalities reduce to 0 ≤ x₁ ≤ x₂ ≤ 1. This gives the full-dimensional triangle in two real coordinates.",
+      "clause": "real-order-polytope",
+      "conclusion": "The lower label has coordinate x_i ≤ x_j at each upward cover. The transitivity of real ≤ extends this condition to all comparable labels.",
+      "definitions": "The source describes a subset of the real unit box. Lean uses functions from Fin (2*n) to ℝ with the same pointwise bounds.",
+      "dependencies": "The carrier uses Mathlib’s real coordinate space and set comprehension. It depends on the previously defined oriented cover relation.",
+      "hypotheses": "CrownOrderPolytope uses the declared cyclic relation. The paper states the condition for all comparable pairs, which follows from the covers and reflexivity.",
+      "nonvacuity": "The point with odd-label coordinates 1/3 and even-label coordinates 2/3 satisfies each box and cover inequality strictly, yielding a nonempty interior.",
+      "quantifiers": "For each positive size, the box constraints hold at every coordinate and the order constraints hold at every pair related by a crown cover.",
+      "scope_and_credit": "Section 2, p. 4 gives the general order-polytope definition. The target instantiates it with the crown of §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole set is exposed by the constant functional and has dimension 2*n. A proper face lies in a supporting hyperplane and has strictly lower dimension.",
+      "clause": "geometric-face-count",
+      "conclusion": "A nonempty face is counted exactly in its affine dimension, recovering f_d as defined for the face vector in the paper.",
+      "definitions": "The usual faces of a polytope are exposed. Lean takes the natural cardinality of the nonempty exposed faces whose affine-span direction has real finrank d.",
+      "dependencies": "IsExposed, affineSpan.direction, Module.finrank and Nat.card supply the geometric counting definitions in the frozen Mathlib-based file.",
+      "hypotheses": "The constraint F.val.Nonempty restricts the dimension count to nonempty faces. The separate first vector entry implements the source’s empty face.",
+      "nonvacuity": "A finite polytope has finitely many geometric faces. Its whole face and its vertices give genuine elements of the relevant counting subtypes.",
+      "quantifiers": "For any size in scope and every nonnegative dimension d, the counted objects range over the exposed faces of the same real crown polytope.",
+      "scope_and_credit": "The paper sets the dimension and face-count conventions in v3 §2, pp. 3–4. The target uses geometric counts for that same real polytope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first entry equals one by the unique empty face convention. The final entry counts the unique 2*n-dimensional exposed face, the polytope itself.",
+      "clause": "full-vector-indexing",
+      "conclusion": "The shifted vector consists of the empty-face count, followed by the counts in dimensions 0 through 2*n, with the full polytope at the final position.",
+      "definitions": "At shifted index zero Lean inserts one. At any positive shifted index it evaluates the nonempty geometric count in dimension k−1.",
+      "dependencies": "The vector combines a singleton empty-face count and crownGeometricFaceCount, whose affine dimension makes the top index the count of the whole polytope.",
+      "hypotheses": "The positive-size hypothesis makes the two ends distinct. At each positive vector index the natural-number subtraction k−1 gives the intended nonnegative dimension.",
+      "nonvacuity": "At n = 1 the four positions count the empty face, three vertices, three edges and the triangle itself, giving the vector (1,3,3,1).",
+      "quantifiers": "Fin (2*n+2) gives every shifted index k from 0 through 2*n+1. The last shifted index corresponds to ordinary face dimension 2*n.",
+      "scope_and_credit": "The paper uses the unshifted face dimensions on p. 3. The notation F(n,k) in the frozen manuscript is a reindexing of that complete vector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the left factor is the empty-face count. At k = 2*n the right factor is the full-polytope count. Both indices occur at n = 1.",
+      "clause": "universal-log-concavity",
+      "conclusion": "The product of the two adjacent counts is at most the central count squared. This is precisely the affirmative log-concavity assertion of Conjecture 3.7.",
+      "definitions": "Each factor is an entry of the shifted full geometric f-vector. The neighbors use k−1 and k+1, and the exponent two is on the central entry k.",
+      "dependencies": "The proposition uses the frozen geometric face vector and elementary natural-number arithmetic. The fixed TrureTuring declaration gives the same positive direction.",
+      "hypotheses": "The index bounds ensure that the three positions lie in Fin (2*n+2). The proposition uses the source’s size condition and the definition of an internal index.",
+      "nonvacuity": "For n = 1 there are two internal indices, and the face vector of the two-element chain order polytope has three vertices and three edges.",
+      "quantifiers": "The universal quantifiers cover every positive natural n and every natural k satisfying 0 < k and k < 2*n+1, equivalent to the stated range 1 ≤ k ≤ 2*n.",
+      "scope_and_credit": "The conjecture is due to Lundström and Leite in v3, p. 12. The later all-size TrureTuring formal proof and the authors’ v4 theorem have separate citations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c85f5f4e85d5850de05949483a9aa6f0b83fe3795ce4184835ab9ea372ee2d9a",
+  "repository": "lean4human/L4H-20261210-015207-9A8F-CrownOrderPolytopeLogConcavity",
+  "reviewer_operation": "site-review-CWhkGWuRed4GLmqezn6zvY5rE4ezyCOxyQ0LchFJ52M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five exact manuscript excerpts and Lean fragments account for the §1 crown covers, the §2 real order polytope, geometric dimension counts, the empty and whole faces, and the positive-size universal inequality in Conjecture 3.7. The integer bounds select exactly the internal entries of the full shifted vector and include the two comparisons for n = 1. The published theorem supplying a proposed proof is credited separately from the question as posed in v3.",
+  "source_digest": "b1484402912846c2e7ee18038230fe71bd1d0568c6c4331fc74bc2d0eba28ef2",
+  "target_id": "proposition"
+}
