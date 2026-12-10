@@ -24,6 +24,30 @@
           "value": "对数凹性给出每个内部面数的下界，即相邻两个面数的几何平均值。借助原文等式 (6.2)，它还推出多边形面格的序多胞体具有对数凹的面向量。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the two cyclic neighbors of label 1 coincide and the order polytope is a triangle. The first internal comparison reads the empty-face entry and the last reads the unique full-dimensional face.",
+        "correspondence": {
+          "conclusion": "With the shift F(n,k) = f_(k−1), the adjacent counts at k−1 and k+1 multiply to at most the square of the count at k.",
+          "correspondence": "Subtracting one from each source label recovers the Lean coordinates. The exposed-face subtype and affine-span dimension recover the geometric face counts, and the zero index inserts the unique empty face.",
+          "definitions": "Section 1, p. 2 defines the odd-to-even cyclic covers. Section 2, pp. 3–4 defines the real order polytope, counts faces by dimension and includes the empty and whole faces.",
+          "hypotheses": "The target ranges over natural n with 0 < n and natural k with 0 < k < 2*n+1, which gives exactly the positive sizes and internal integer indices of a vector of length 2*n+2.",
+          "reviewer": "site-review-CWhkGWuRed4GLmqezn6zvY5rE4ezyCOxyQ0LchFJ52M",
+          "scope": "The statement registers the positive direction of Conjecture 3.7. It includes the chain at n = 1 and leaves the Ehrhart, real-rootedness and polygon-lattice questions to their own source coordinates.",
+          "source_statement": "Conjecture 3.7 in arXiv:2504.05123v3, p. 12, asks whether the full f-vector of O(C₂ₙ) is log-concave for every positive integer n."
+        },
+        "dependencies": "The frozen target imports Mathlib for real coordinate spaces, exposed faces, affine dimension and natural cardinality. The TrureTuring citation is used by the candidate solution.",
+        "domains": "The ambient space is the real coordinate space indexed by Fin (2*n). Face counts and vector entries are natural numbers, and every permitted integer k has a natural representative.",
+        "evidence": {
+          "audit_sha256": "c6b51cf0d6bf5f78b139ed73659c4a2c72fae6cd2385f8844868fc03ae031d42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c85f5f4e85d5850de05949483a9aa6f0b83fe3795ce4184835ab9ea372ee2d9a"
+        },
+        "nonvacuity": "Every positive n admits k = 1 and k = 2*n. Coordinates 1/3 on odd labels and 2/3 on even labels strictly satisfy the bounding and covering inequalities, so the polytope has dimension 2*n.",
+        "preparer": "site-publication-417cc38f3256096c9c0289323e89fc67a0ca70df",
+        "reviewer": "site-review-CWhkGWuRed4GLmqezn6zvY5rE4ezyCOxyQ0LchFJ52M",
+        "source_sha256": "b1484402912846c2e7ee18038230fe71bd1d0568c6c4331fc74bc2d0eba28ef2",
+        "target_digest": "7be8fe0f38e7f71553ec6b176297204cefe4a152f002f7f4d098649f98a05e8a"
+      },
       "source": {
         "authors": [
           "Teemu Lundström",
@@ -35,7 +59,7 @@
         "revision": "417cc38f3256096c9c0289323e89fc67a0ca70df",
         "sha256": "b1484402912846c2e7ee18038230fe71bd1d0568c6c4331fc74bc2d0eba28ef2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7be8fe0f38e7f71553ec6b176297204cefe4a152f002f7f4d098649f98a05e8a"
     }
   }
